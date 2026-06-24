@@ -238,7 +238,6 @@ export async function getSchemaMetadata(
 						namePlural
 						labelSingular
 						labelPlural
-						isCustom
 						isSystem
 						isActive
 						isRemote
@@ -276,7 +275,10 @@ export async function getSchemaMetadata(
 			namePlural: node.namePlural,
 			labelSingular: node.labelSingular,
 			labelPlural: node.labelPlural,
-			isCustom: node.isCustom,
+			isCustom: !node.isSystem && ![
+			  'person', 'company', 'lead', 'opportunity', 'task', 'note', 'user', 
+			  'contact', 'activity', 'attachment', 'calendarChannel', 'favorite', 
+			  'view', 'workflow', 'workspace', 'workspaceMember'].includes(node.name.toLowerCase()),
 			isSystem: node.isSystem,
 			isActive: node.isActive,
 			isRemote: node.isRemote,
